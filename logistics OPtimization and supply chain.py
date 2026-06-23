@@ -59,7 +59,7 @@ for idx,row in df_products.iterrows():
         df_analysis['Safety_Stock'] = (1.645 * df_analysis['Std_Lead_Time'] * df_analysis['Avg_Daily_Demand']).fillna(0).astype(int)
         df_analysis['Reorder_Point_ROP'] =((df_analysis['Avg_Daily_Demand'] * df_analysis['Avg_Lead_Time']) + df_analysis['Safety_Stock']).fillna(0).astype(int)
         print("\n  INVENTORY OPTIMIZATION RESULTS   ")
-        print(df_analysis[['SKU','Annual_Demand','Optimal_Order_Quantity_EOQ', 'Reorder_Point_ROP']])
+        print(df_analysis[['SKU','Annual_Demand','Optimal_Order_Quantity_EOQ', 'Safety_Stock','Reorder_Point_ROP']])
         print("\n Finding Optimized Shipping Pathways..")
         
         G= nx.Graph()
@@ -130,4 +130,9 @@ fig_inventory.update_layout(
 fig_inventory.show()
 print("\n Project code ran successfully Visual assets opened in your browser window.")
 
+print( "\n Saving  Raw data to csv files so you can look at it ..")
+df_products.to_csv('1_raw_product_catalog.csv' , index=False)
+df_products.to_csv('2_raw_daily_demand.csv' , index=False)
+df_analysis.to_csv('3_final_inventory_calculations.csv' , index=False)
+print ( "Done  check your folder for 3 new CSV files")
 
